@@ -16,7 +16,6 @@ interaction_code = function(){
 		"* You collapse and pass out. . ."])
 		cutscene_func(fader_fade, [0, 1, 15])
 		cutscene_play()
-		save_get()
 		save_set("PLOT", 1)
 		cutscene_func(fader_fade, [15, 1, 0])
     }
