@@ -6,7 +6,7 @@ function party_init() {
     party_m_initialize("susie", party_m_susie)
     party_m_initialize("ralsei", party_m_ralsei)
     party_m_initialize("noelle", party_m_noelle)
-	party_m_initialize("damien", party_m_damien)
+	party_m_initialize("you", party_m_you)
     
 	global.party_names = []
 }
@@ -440,35 +440,35 @@ function party_m_noelle(_initialized_name) : party_m(_initialized_name) construc
 		attack_eff: spr_bnoelle_attackeff,
 	}
 }
-function party_m_damien(_initialized_name) : party_m(_initialized_name) constructor {
-	name = "Damien"
-    action_letter = "D"
-	obj = o_actor_damien
+function party_m_you(_initialized_name) : party_m(_initialized_name) constructor {
+	name = "You"
+    action_letter = "Y"
+	obj = o_actor_you
 	
 	// colors
-	color = c_gray
-	darkcolor = c_dkgray
-	iconcolor = #050505
+	color = c_grey
+	darkcolor = c_dkgrey
+	iconcolor = c_gray
 	
 	// stats
 	lv =	save_get("chapter")
-	desc =	"party_kris_desc"
+	desc =	"It's just you."
 	power_stats = [
-        new party_power_stat_unknown(),
-        new party_power_stat_unknown(),
-        new party_power_stat_unknown(),
+		"???",
+		"???",
+		"???",
 	]
 	
-	max_hp =	90
+	max_hp =	party_m_calculate_hp(90, lv)
     hp =		max_hp
 	attack =	10
-	defense =	5
-	magic =		5
+	defense =	2
+	magic =		3
 	element_resistance = {
 	}
 	
 	// inventory
-    weapon = new item_w_wood_greatsword()
+    weapon = new item_w_wood_knife()
     armor1 = new item_a_ambercard()
     armor2 = new item_a_ambercard()
 	spells = [
@@ -476,7 +476,7 @@ function party_m_damien(_initialized_name) : party_m(_initialized_name) construc
 	]
 	
 	// sprites
-    s_name = "damien"
+    s_name = "you"
 	s_state =		""
 	s_substate =	""
 	s_icon =		spr_ui_kris_icon

@@ -427,35 +427,28 @@ function item_w_freezering() : item_weapon() constructor {
     
     item_localize("item_w_freezering")
 }  
-item_register(item_w_freezering);
-
-//Greatswords
-function item_w_wood_greatsword() : item_weapon() constructor {
-	name = ["Wood Greatsword"]
+function item_w_wood_knife() : item_weapon() constructor {
+	name = ["Wood BKnife"]
 	desc = ["A wooden practice blade with a carbon-\nreinforced core.", "--"]
-    lw_counterpart = item_w_lw_thick_pencil
+    lw_counterpart = item_w_lw_toothpick()
 	
-	stats = {}
+	stats = {
+		attack: 3,
+	}
 	icon = spr_ui_menu_icon_sword
-	weapon_whitelist = ["damien"]
+	weapon_whitelist = ["you"]
 	
 	reactions = {
 		
 	}
     
     sell_price = 30
-    
-}
 item_register(item_w_wood_blade);
-function item_w_lw_thick_pencil() : item_weapon() constructor {
-    name = ["Thick Pencil"]
-	desc = ["* \"Thick Pencil\" - Weapon 1 AT{br}{resetx}{sleep(10)}* Mightier than a sword?{br}{resetx}{sleep(10)} * Maybe equal at best.", "--"]
-	dw_counterpart = item_w_wood_greatsword;
+function item_w_lw_toothpick() : item_weapon() constructor {
+    name = ["Toothpick"]
+	desc = ["* \"Toothpick\" - Weapon 1 AT{br}{resetx}{sleep(10)}* Mightier than a sword?{br}{resetx}{sleep(10)} * Maybe equal at best.", "--"]
 	
-    stats = {
+	stats = {
         attack: 1,
     }
-    
-    use = method(self, __item_w_lw_equip);
 }
-item_register(item_w_lw_pencil);
